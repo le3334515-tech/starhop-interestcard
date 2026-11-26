@@ -1,119 +1,238 @@
 <!doctype html>
-<html lang="zh-CN" data-state="cover">
+<html lang="zh-CN" data-state="card">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>星跃远征 · 兴趣卡</title>
-<meta name="description" content="六位旅人各携三件兵器。八境星灯已灭，竖屏一局，从第一境打到玄阙王庭。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星跃远征 v5.2.17 · 玄阙同征</title>
+<meta name="description" content="星跃远征：六位旅人各携三件兵器。体验八境单人远征、双人幽影竞速，或与好友组成四人队伍闯过十二境。">
 <meta name="dsh-design" content="app">
-<meta name="dsh-states" content="cover:封面, pick:选角, play:战斗, rune:符印, over:结算">
-<meta name="theme-color" content="#070B0C">
+<meta name="theme-color" content="#0d1a20">
+<link rel="icon" type="image/svg+xml" href="./classic/favicon.svg">
 <link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="game.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:#070B0C;color:var(--text);
+  font-family:var(--font-ui);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+
+.page{
+  position:relative;min-height:100%;
+  display:flex;flex-direction:column;
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgba(47,216,180,.10), transparent 60%),
+    var(--bg);
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+
+/* ── 顶部条 ─────────────────────────────── */
+.topbar{
+  display:flex;align-items:center;gap:8px;
+  padding:max(52px, calc(12px + env(safe-area-inset-top))) 20px 10px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  padding:3px 8px;border:1px solid rgba(47,216,180,.5);border-radius:2px;
+  background:rgba(47,216,180,.1);color:var(--jade-soft);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;
+}
+.badge i{width:5px;height:5px;background:var(--jade);box-shadow:0 0 6px var(--jade);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.topbar-space{flex:1}
+.topbar-note{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--muted-deep)}
+
+/* ── 封面 ───────────────────────────────── */
+.cover{
+  position:relative;height:272px;margin:4px 16px 0;flex:none;
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0a1210;
+}
+.cover img.bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  image-rendering:pixelated;opacity:.9;
+}
+.cover-fade{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(transparent 30%, rgba(4,8,10,.55) 70%, rgba(4,8,10,.96)),
+    radial-gradient(80% 60% at 50% 30%, rgba(47,216,180,.14), transparent 70%);
+}
+.cover-scan{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+}
+/* 主角待机帧（从原作 spritesheet 裁一帧） */
+.hero-frame{
+  position:absolute;left:50%;bottom:52px;width:128px;height:112px;
+  margin-left:-64px;
+  background-image:url(assets/art/ashen-hero/guard.png);
+  background-repeat:no-repeat;background-size:3072px 112px;
+  background-position:0 0;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.7));
+  animation:bob 3.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cover-title{position:absolute;left:0;right:0;bottom:0;padding:0 16px 14px;overflow:hidden}
+.cover-title h1{
+  margin:0;font-size:32px;line-height:1;font-weight:900;letter-spacing:.02em;
+  color:#F2F7F3;text-shadow:0 0 26px rgba(47,216,180,.45);
+}
+.cover-title p{
+  margin:6px 0 0;font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;
+  color:var(--jade-soft);text-transform:uppercase;
+}
+
+/* ── 正文 ───────────────────────────────── */
+.body{padding:16px 16px 0;display:flex;flex-direction:column;gap:16px}
+.lead{margin:0;color:var(--text-dim);font-size:14px;line-height:1.8}
+.lead b{color:var(--text);font-weight:600}
+
+.sec-label{
+  display:flex;align-items:center;gap:8px;margin:0 0 8px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;
+  color:var(--muted-deep);text-transform:uppercase;
+}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;padding:0;list-style:none}
+.heroes li{
+  padding:7px 9px;border:1px solid var(--line);border-radius:2px;
+  background:rgba(255,255,255,.014);
+}
+.heroes b{display:block;font-size:13px;font-weight:600;color:var(--text)}
+.heroes span{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:0;list-style:none}
+.rules li{
+  padding:7px 4px;border:1px solid var(--line);border-radius:2px;text-align:center;
+  font-size:10px;color:var(--muted);line-height:1.4;background:rgba(255,255,255,.014);
+}
+.rules b{display:block;font-size:11px;color:var(--text-dim);font-weight:600;margin-bottom:2px}
+
+/* ── CTA ────────────────────────────────── */
+.cta{margin-top:auto;padding:20px 16px 0;display:grid;gap:8px}
+.btn-go{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:58px;border:0;border-radius:4px;cursor:pointer;
+  background:var(--jade);color:var(--jade-ink);
+  font:inherit;font-size:18px;font-weight:800;letter-spacing:.1em;
+  box-shadow:0 0 0 1px rgba(47,216,180,.8), 0 0 26px rgba(47,216,180,.26);
+  transition:transform .12s var(--ease),filter .2s var(--ease);
+}
+.btn-go:active{transform:scale(.985);filter:brightness(.96)}
+.btn-go small{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.14em;color:#0B2B22;opacity:.8}
+.btn-sub{
+  display:flex;align-items:center;justify-content:center;min-height:46px;
+  border:1px solid var(--line);border-radius:4px;color:var(--text-dim);font-size:13px;
+}
+.foot{
+  margin:12px 0 0;text-align:center;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--muted-deep);
+  line-height:1.9;
+}
+.foot a{color:var(--muted)}
+
+/* 横屏提示 */
+.rotate{
+  position:fixed;inset:0;z-index:9;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:rgba(4,8,10,.94);color:var(--text);text-align:center;padding:24px;
+}
+.rotate.on{display:flex}
+.rotate svg{width:64px;height:64px;color:var(--jade);animation:turn 2s var(--ease) infinite}
+@keyframes turn{0%,45%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+.rotate p{margin:0;font-size:15px;color:var(--text-dim);line-height:1.7}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
 </head>
 <body>
-<div id="app">
+<div class="page">
 
-  <!-- 封面 -->
-  <section class="screen" data-view="cover">
-    <span class="ai-tag"><i></i>AI 生成 · 兴趣卡</span>
-    <div class="cover-hero">
-      <div class="cover-glow"></div>
-      <img class="cover-art" src="assets/art/campaign/theme-1/background.png" alt="星跃远征 八境">
-      <div class="cover-scan"></div>
-      <div class="cover-title">
-        <h1>星跃远征</h1>
-        <p>玄阙同征 · 竖屏兴趣卡</p>
-      </div>
-    </div>
-    <p class="cover-desc">六位旅人各携三件兵器。八境星灯已灭，一路打到玄阙王庭。</p>
-    <ul class="cover-modes">
-      <li><b>八境</b>单人远征</li>
-      <li><b>三件</b>兵器随修为进阶</li>
-      <li><b>六选一</b>旅人命格</li>
-    </ul>
-    <div class="cover-keys">
-      <p class="kicker">操作</p>
-      <div class="keys">
-        <span><b>左摇杆</b>移动</span>
-        <span><b>斩</b>出手</span>
-        <span><b>跳</b>越位</span>
-        <span><b>闪</b>无敌</span>
-        <span><b>1 / 2 / 3</b>换兵器</span>
-      </div>
-    </div>
-    <div class="cover-actions">
-      <button class="btn-primary" id="btnStart">开始远征</button>
-      <a class="btn-ghost" href="https://le3334515-tech.github.io/starhop-expedition/classic/?v=5.2.17" target="_blank" rel="noreferrer">原版横屏完整版</a>
-    </div>
-    <p class="cover-foot">素材来自《星跃远征 v5.2.17》</p>
-  </section>
+  <header class="topbar">
+    <span class="badge"><i></i>AI 生成 · 兴趣卡</span>
+    <span class="topbar-space"></span>
+    <span class="topbar-note">v5.2.17</span>
+  </header>
 
-  <!-- 选角 -->
-  <section class="screen" data-view="pick">
-    <header class="pick-head">
-      <p class="kicker">选择旅人</p>
-      <h2>六位旅人，各携三件兵器</h2>
-    </header>
-    <div class="pick-grid" id="pickGrid"></div>
-    <div class="pick-detail" id="pickDetail"></div>
-    <button class="btn-primary" id="btnGo">出发</button>
-  </section>
-
-  <!-- 战斗 -->
-  <section class="screen" data-view="play">
-    <canvas id="cv"></canvas>
-    <div class="hud">
-      <div class="hud-left">
-        <div class="hearts" id="hearts"></div>
-        <div class="stage-name" id="stageName">第一境</div>
-      </div>
-      <div class="hud-right">
-        <span class="hud-time" id="hudTime">00:00</span>
-        <button class="hud-pause" id="btnQuit" aria-label="退出">✕</button>
-      </div>
-    </div>
-    <div class="banner" id="banner"></div>
-    <div class="pad" id="pad">
-      <div class="stick" id="stick"><i></i></div>
-      <div class="btns">
-        <button class="ab ab-dodge" data-k="dodge">闪</button>
-        <button class="ab ab-jump" data-k="jump">跳</button>
-        <button class="ab ab-atk" data-k="atk">斩</button>
-      </div>
+  <section class="cover" aria-label="星跃远征">
+    <img class="bg" src="assets/art/campaign/theme-1/background.png" alt="">
+    <div class="cover-fade"></div>
+    <div class="hero-frame" aria-hidden="true"></div>
+    <div class="cover-scan"></div>
+    <div class="cover-title">
+      <h1>星跃远征</h1>
+      <p>Starhop Expedition · 玄阙同征</p>
     </div>
   </section>
 
-  <!-- 符印三选一 -->
-  <section class="screen" data-view="rune">
-    <div class="rune-wrap">
-      <p class="kicker">玉简现世</p>
-      <h2 class="rune-title">取一枚符印</h2>
-      <div class="rune-list" id="runeList"></div>
-      <p class="rune-foot">符印持续到本局结束</p>
-    </div>
-  </section>
+  <div class="body">
+    <p class="lead">
+      <b>六位旅人各携三件兵器。</b>八境单人远征、双人幽影竞速，或与好友组成四人队伍闯过十二境。
+    </p>
 
-  <!-- 结算 -->
-  <section class="screen" data-view="over">
-    <div class="over-wrap">
-      <p class="kicker" id="overKicker">远征结束</p>
-      <h2 class="over-title" id="overTitle">星灯已灭</h2>
-      <div class="over-card">
-        <div class="over-row"><span>旅人</span><b id="overHero">—</b></div>
-        <div class="over-row"><span>抵达</span><b id="overStage">—</b></div>
-        <div class="over-row"><span>用时</span><b id="overTime">—</b></div>
-        <div class="over-row"><span>符印</span><b id="overRunes">—</b></div>
-      </div>
-      <div class="over-actions">
-        <button class="btn-primary" id="btnAgain">再来一局</button>
-        <button class="btn-ghost" id="btnShot">保存战绩图</button>
-      </div>
-    </div>
-    <canvas id="shot" width="750" height="1334" hidden></canvas>
-  </section>
+    <section>
+      <p class="sec-label">八境行牒</p>
+      <ul class="rules">
+        <li><b>经典</b>远征</li>
+        <li><b>月球</b>漫步</li>
+        <li><b>极速</b>派对</li>
+        <li><b>一命</b>之约</li>
+      </ul>
+    </section>
 
+    <section>
+      <p class="sec-label">六位旅人</p>
+      <ul class="heroes">
+        <li><b>裴行舟</b><span>星陨短刃 · 萤火法杖 · 回声飞轮</span></li>
+        <li><b>沈霄</b><span>星陨短刃 · 柳叶软剑 · 归燕镖</span></li>
+        <li><b>陆照月</b><span>萤火法杖 · 霜枝杖 · 照月镜</span></li>
+        <li><b>青翎</b><span>青羽折扇 · 翠翎针 · 裁风翎刃</span></li>
+        <li><b>闻朔</b><span>金霆长枪 · 芦影标枪 · 断岳戟</span></li>
+        <li><b>怀岳</b><span>镇岳拳 · 伏虎铁拳 · 回山佛珠</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="cta">
+    <button class="btn-go" id="go">开始远征<small>横屏</small></button>
+    <a class="btn-sub" href="https://github.com/le3334515-tech/starhop-expedition" target="_blank" rel="noreferrer">项目主页</a>
+    <p class="foot">
+      星跃远征 v5.2.17 · 玄阙同征<br>
+      内容与原版一致 · 兴趣卡只作入口
+    </p>
+  </div>
 </div>
-<script src="game.js"></script>
+
+<div class="rotate" id="rotate">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+    <path d="M10 5.2h4"/>
+  </svg>
+  <p>横过手机，八境更宽<br>（手机横屏即玩）</p>
+</div>
+
+<script>
+(function () {
+  var go = document.getElementById('go');
+  var rot = document.getElementById('rotate');
+  go.addEventListener('click', function () {
+    var portrait = window.innerHeight > window.innerWidth;
+    if (portrait) {
+      rot.classList.add('on');
+      setTimeout(function () { location.href = './classic/'; }, 1100);
+    } else {
+      location.href = './classic/';
+    }
+  });
+  rot.addEventListener('click', function () { rot.classList.remove('on'); });
+})();
+</script>
 </body>
 </html>
