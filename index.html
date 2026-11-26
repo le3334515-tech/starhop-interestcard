@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-state="cover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>星跃远征 · 兴趣卡</title>
+<meta name="description" content="六位旅人各携三件兵器。八境星灯已灭，竖屏一局，从第一境打到玄阙王庭。">
+<meta name="dsh-design" content="app">
+<meta name="dsh-states" content="cover:封面, pick:选角, play:战斗, rune:符印, over:结算">
+<meta name="theme-color" content="#070B0C">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 封面 -->
+  <section class="screen" data-view="cover">
+    <span class="ai-tag"><i></i>AI 生成 · 兴趣卡</span>
+    <div class="cover-hero">
+      <div class="cover-glow"></div>
+      <img class="cover-art" src="assets/art/campaign/theme-1/background.png" alt="星跃远征 八境">
+      <div class="cover-scan"></div>
+      <div class="cover-title">
+        <h1>星跃远征</h1>
+        <p>玄阙同征 · 竖屏兴趣卡</p>
+      </div>
+    </div>
+    <p class="cover-desc">六位旅人各携三件兵器。八境星灯已灭，一路打到玄阙王庭。</p>
+    <ul class="cover-modes">
+      <li><b>八境</b>单人远征</li>
+      <li><b>三件</b>兵器随修为进阶</li>
+      <li><b>六选一</b>旅人命格</li>
+    </ul>
+    <div class="cover-keys">
+      <p class="kicker">操作</p>
+      <div class="keys">
+        <span><b>左摇杆</b>移动</span>
+        <span><b>斩</b>出手</span>
+        <span><b>跳</b>越位</span>
+        <span><b>闪</b>无敌</span>
+        <span><b>1 / 2 / 3</b>换兵器</span>
+      </div>
+    </div>
+    <div class="cover-actions">
+      <button class="btn-primary" id="btnStart">开始远征</button>
+      <a class="btn-ghost" href="https://le3334515-tech.github.io/starhop-expedition/classic/?v=5.2.17" target="_blank" rel="noreferrer">原版横屏完整版</a>
+    </div>
+    <p class="cover-foot">素材来自《星跃远征 v5.2.17》</p>
+  </section>
+
+  <!-- 选角 -->
+  <section class="screen" data-view="pick">
+    <header class="pick-head">
+      <p class="kicker">选择旅人</p>
+      <h2>六位旅人，各携三件兵器</h2>
+    </header>
+    <div class="pick-grid" id="pickGrid"></div>
+    <div class="pick-detail" id="pickDetail"></div>
+    <button class="btn-primary" id="btnGo">出发</button>
+  </section>
+
+  <!-- 战斗 -->
+  <section class="screen" data-view="play">
+    <canvas id="cv"></canvas>
+    <div class="hud">
+      <div class="hud-left">
+        <div class="hearts" id="hearts"></div>
+        <div class="stage-name" id="stageName">第一境</div>
+      </div>
+      <div class="hud-right">
+        <span class="hud-time" id="hudTime">00:00</span>
+        <button class="hud-pause" id="btnQuit" aria-label="退出">✕</button>
+      </div>
+    </div>
+    <div class="banner" id="banner"></div>
+    <div class="pad" id="pad">
+      <div class="stick" id="stick"><i></i></div>
+      <div class="btns">
+        <button class="ab ab-dodge" data-k="dodge">闪</button>
+        <button class="ab ab-jump" data-k="jump">跳</button>
+        <button class="ab ab-atk" data-k="atk">斩</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 符印三选一 -->
+  <section class="screen" data-view="rune">
+    <div class="rune-wrap">
+      <p class="kicker">玉简现世</p>
+      <h2 class="rune-title">取一枚符印</h2>
+      <div class="rune-list" id="runeList"></div>
+      <p class="rune-foot">符印持续到本局结束</p>
+    </div>
+  </section>
+
+  <!-- 结算 -->
+  <section class="screen" data-view="over">
+    <div class="over-wrap">
+      <p class="kicker" id="overKicker">远征结束</p>
+      <h2 class="over-title" id="overTitle">星灯已灭</h2>
+      <div class="over-card">
+        <div class="over-row"><span>旅人</span><b id="overHero">—</b></div>
+        <div class="over-row"><span>抵达</span><b id="overStage">—</b></div>
+        <div class="over-row"><span>用时</span><b id="overTime">—</b></div>
+        <div class="over-row"><span>符印</span><b id="overRunes">—</b></div>
+      </div>
+      <div class="over-actions">
+        <button class="btn-primary" id="btnAgain">再来一局</button>
+        <button class="btn-ghost" id="btnShot">保存战绩图</button>
+      </div>
+    </div>
+    <canvas id="shot" width="750" height="1334" hidden></canvas>
+  </section>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>

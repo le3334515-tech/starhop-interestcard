@@ -1,0 +1,84 @@
+/* 星跃远征 · 星灯命格卡 —— 设计变量
+   风格：青玉霓虹 × 像素武侠（墨底、青玉主色、朱金点缀，硬 1px 线、极小圆角） */
+
+:root {
+  /* 底色与表面 */
+  --bg: #070B0C;
+  --bg-deep: #04080A;
+  --surface: #0E1618;
+  --surface-2: #15211F;
+  --surface-3: #1C2A27;
+  --line: #223634;
+  --line-soft: #1A2A28;
+
+  /* 文字 */
+  --text: #E9F6F1;
+  --text-dim: #B6CDC7;
+  --muted: #7F9E98;
+  --muted-deep: #5C7671;
+
+  /* 青玉主色 */
+  --jade: #2FD8B4;
+  --jade-soft: #7CE8D4;
+  --jade-ink: #04140F;
+  --jade-glow: rgba(47, 216, 180, .38);
+  --jade-glow-soft: rgba(47, 216, 180, .14);
+
+  /* 朱金点缀 */
+  --amber: #FFB03A;
+  --amber-soft: #FFD27A;
+  --amber-glow: rgba(255, 176, 58, .32);
+  --ember: #E2563F;
+  --ember-glow: rgba(226, 86, 63, .3);
+
+  /* 六位旅人 */
+  --t-shen: #7CE8D4;
+  --t-lu: #C9A6FF;
+  --t-qing: #6BE98E;
+  --t-wen: #FFC24A;
+  --t-huai: #E8A33D;
+  --t-pei: #FF7A5C;
+
+  /* 间距（4 的倍数） */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* 字号阶梯 1.25 */
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 19px;
+  --fs-xl: 24px;
+  --fs-2xl: 30px;
+  --fs-3xl: 38px;
+  --fs-4xl: 48px;
+
+  /* 形状 */
+  --r-2: 2px;
+  --r-4: 4px;
+  --r-6: 6px;
+  --r-pill: 999px;
+
+  /* 阴影与光 */
+  --sh-line: 0 0 0 1px var(--line);
+  --sh-jade: 0 0 0 1px rgba(47, 216, 180, .45), 0 0 20px var(--jade-glow-soft);
+  --sh-card: 0 18px 44px rgba(0, 0, 0, .55);
+
+  /* 字体 */
+  --font-ui: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+
+  /* 动效 */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 380ms;
+}
